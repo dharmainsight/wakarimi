@@ -6,6 +6,12 @@
 @GitHub https://github.com/dharmainsight/structural-visualization- の開発を再開してください。mainと未マージのPRを確認し、最新のdocs/RESUME.mdおよびdocs/PLAN.mdに従って作業を継続してください。
 ```
 
+## スキルの移行
+
+旧称 Structural Visualization の機能を継承したスキル。旧 Wakarimi とは別の実装であり、個人スキルを入れ替える際は旧版と重複して登録しない。
+
+現在のリポジトリは `dharmainsight/wakarimi`。固定プロンプトの旧URLは同じリポジトリへ転送される。
+
 ## 正本と取得順
 
 GitHubを開発状態の正本とする。過去チャットや記憶を前提にせず、次を確認する。
