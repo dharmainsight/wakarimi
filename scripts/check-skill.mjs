@@ -145,11 +145,10 @@ function validate(runtime, repository) {
     const expected = "E" + String(i + 1).padStart(2, "0");
     if (ids[i] !== expected) errors.push("Evaluation IDs must be unique and contiguous: expected " + expected + ", found " + ids[i]);
   }
-  for (const file of ["README.md", "docs/RESUME.md"]) {
-    const prompts = (repository.get(file) || "").split(/\r?\n/)
-      .filter(line => line.startsWith("@GitHub https://github.com/dharmainsight/structural-visualization-"));
-    if (prompts.length !== 1 || prompts[0] !== fixedPrompt) errors.push("Fixed resume prompt missing or changed: " + file);
-  }
+  const prompts = (repository.get("docs/RESUME.md") || "").split(/\r?\n/)
+    .filter(line => line.startsWith("@GitHub https://github.com/dharmainsight/structural-visualization-"));
+  if (prompts.length !== 1 || prompts[0] !== fixedPrompt) errors.push("Fixed resume prompt missing or changed: docs/RESUME.md");
+  if ((repository.get("README.md") || "").includes(fixedPrompt)) errors.push("Developer resume prompt in user-facing README.md");
   if (provenance.test(repository.get("README.md") || "")) errors.push("Source attribution or development marker in README.md");
   return { errors, caseCount: ids.length, runtimeFileCount: files.size };
 }
@@ -163,7 +162,7 @@ function selfTest() {
   ]);
   const repository = new Map([
     ["evals/CASES.md", Array.from({ length: 57 }, (_, i) => "| E" + String(i + 1).padStart(2, "0") + " | Input |").join("\n")],
-    ["README.md", fixedPrompt],
+    ["README.md", "[開発者向け](docs/RESUME.md)"],
     ["docs/RESUME.md", fixedPrompt],
   ]);
   assert.equal(validate({ files, problems: [] }, repository).errors.length, 0, "Valid fixture rejected");
@@ -187,7 +186,13 @@ function selfTest() {
   missingCase.set("evals/CASES.md", missingCase.get("evals/CASES.md").replace("| E28 | Input |\n", ""));
   assert.match(validate({ files, problems: [] }, missingCase).errors.join("\n"), /contiguous/);
   assert.match(validate({ files, problems: ["Runtime contains a symlink: link"] }, repository).errors.join("\n"), /symlink/);
-  console.log("Checker self-tests: 1 positive and 11 negative fixtures passed (static checks only).");
+  const missingResume = new Map(repository);
+  missingResume.set("docs/RESUME.md", "");
+  assert.match(validate({ files, problems: [] }, missingResume).errors.join("\n"), /Fixed resume prompt missing or changed/);
+  const leakedResume = new Map(repository);
+  leakedResume.set("README.md", fixedPrompt);
+  assert.match(validate({ files, problems: [] }, leakedResume).errors.join("\n"), /Developer resume prompt/);
+  console.log("Checker self-tests: 1 positive and 13 negative fixtures passed (static checks only).");
 }
 
 try {
