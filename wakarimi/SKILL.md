@@ -83,6 +83,7 @@ description: 文章・概念・業務・データを、問いに必要な対象�
 | 工程、依存、分岐、現状との差を整理する | [順序と依存](references/sequence.md) |
 | 反復、因果ループ、状態変化を扱う | [反復とフィードバック](references/cycle.md) |
 | 入力から出力への具体的な変換を確認する | [適用例](references/examples.md) |
+| 説明・伝達の原則の仏典上の根拠、選択・簡約・抽象化・検証の判断を確認する | [原始仏典に基づく説明・伝達の原則](references/buddhist-foundations.md) |
 
 ## 出力の組み立て
 
